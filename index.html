@@ -21,6 +21,22 @@ header p{margin:0;font-size:13px;opacity:.8}
 header button{margin-left:auto;background:transparent;border:1px solid #ffffff66;color:#fff;border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer}
 .sos{background:var(--flag);color:#fff;text-align:center;padding:6px;font-size:14px;font-weight:600}
 .sos a{color:#fff}
+.app{position:relative}
+#splash{position:absolute;inset:0;z-index:20;background:#0a2468;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px 12px calc(14px + env(safe-area-inset-bottom,0px))}
+#splash img{flex:1;min-height:0;max-width:100%;object-fit:contain;border-radius:12px}
+#splash button{font:inherit;font-size:18px;font-weight:600;background:#fff;color:#0a2468;border:0;border-radius:999px;padding:12px 28px;cursor:pointer;width:min(100%,360px)}
+.stage{display:flex;align-items:center;gap:14px;padding:8px 16px;background:var(--paper);border-bottom:1px solid var(--line)}
+#robot{width:84px;height:98px;flex:none;overflow:visible}
+.stage b{font-size:17px;display:block}
+.stage span{font-size:14px;color:var(--steel)}
+#robot .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+#robot #mouth{transform-box:fill-box;transform-origin:center}
+#robot.talking #mouth{animation:talk .22s infinite alternate}
+#robot.talking .eye{fill:var(--flag)}
+#robot #antenna{transform-box:fill-box;transform-origin:bottom}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes talk{from{transform:scaleY(1)}to{transform:scaleY(3.5)}}
+@media(prefers-reduced-motion:reduce){#robot .eye,#robot.talking #mouth{animation:none}}
 #log{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
 .m{max-width:85%;padding:10px 14px;border-radius:14px;line-height:1.55;white-space:pre-wrap;font-size:16px}
 .bot{background:var(--paper);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
@@ -45,12 +61,46 @@ dialog input,dialog select,dialog textarea{width:100%;font:inherit;padding:9px 1
 </head>
 <body>
 <div class="app">
+  <div id="splash">
+    <img src="gundu-police.jpg" alt="गुन्डु प्रहरी च्याटबट – नमस्ते! म तपाईंलाई कसरी मद्दत गर्न सक्छु?">
+    <button id="go" type="button">कुराकानी सुरु गर्नुहोस्</button>
+  </div>
   <header>
     <div class="badge" aria-hidden="true">प्र</div>
     <div><h1>इन्स्पेक्टर सहायक</h1><p>प्रहरी सहायता • नेपालीमा कुराकानी</p></div>
     <button id="vtog" aria-pressed="true" title="आवाज खोल्नुहोस् / बन्द गर्नुहोस्">🔊 आवाज</button>
   </header>
   <div class="sos">तत्काल खतरामा हुनुहुन्छ? <a href="tel:100">१०० मा फोन गर्नुहोस्</a></div>
+  <div class="stage">
+    <svg id="robot" viewBox="0 0 120 140" role="img" aria-label="प्रहरी पोशाकमा रोबोट इन्स्पेक्टर">
+      <!-- body / uniform -->
+      <path d="M14 140V112Q14 98 34 98H86Q106 98 106 112V140Z" fill="#1d3a6e" stroke="#0e1d3a" stroke-width="2"/>
+      <rect x="10" y="100" width="16" height="7" rx="2" fill="#b3122e"/>
+      <rect x="94" y="100" width="16" height="7" rx="2" fill="#b3122e"/>
+      <path d="M46 96L60 114L74 96Z" fill="#e8edf6"/>
+      <path d="M60 114L55 140H65Z" fill="#b3122e"/>
+      <path d="M72 116H90V128Q90 134 81 137Q72 134 72 128Z" fill="#e0b13a" stroke="#8a6a12" stroke-width="1.5"/>
+      <rect x="28" y="118" width="22" height="8" rx="2" fill="#e8edf6"/>
+      <!-- neck + head -->
+      <rect x="52" y="90" width="16" height="9" fill="#8d9bb3"/>
+      <rect x="22" y="62" width="8" height="18" rx="3" fill="#8d9bb3"/>
+      <rect x="90" y="62" width="8" height="18" rx="3" fill="#8d9bb3"/>
+      <rect x="30" y="42" width="60" height="52" rx="14" fill="#d5dde9" stroke="#8d9bb3" stroke-width="2"/>
+      <!-- eyes + mouth -->
+      <circle class="eye" cx="46" cy="66" r="7" fill="#14284b"/>
+      <circle class="eye" cx="74" cy="66" r="7" fill="#14284b"/>
+      <circle cx="48" cy="64" r="2" fill="#fff"/><circle cx="76" cy="64" r="2" fill="#fff"/>
+      <rect id="mouth" x="49" y="80" width="22" height="4" rx="2" fill="#14284b"/>
+      <!-- police cap -->
+      <path d="M30 46Q30 14 60 14Q90 14 90 46Z" fill="#1d3a6e" stroke="#0e1d3a" stroke-width="2"/>
+      <rect x="29" y="38" width="62" height="9" fill="#14284b"/>
+      <rect x="29" y="38" width="62" height="3" fill="#b3122e"/>
+      <path d="M32 47Q60 58 88 47V44H32Z" fill="#0e1d3a"/>
+      <circle cx="60" cy="28" r="8" fill="#e0b13a" stroke="#8a6a12" stroke-width="1.5"/>
+      <polygon points="60,22 62,27 67,27 63,30.5 64.5,35 60,32 55.5,35 57,30.5 53,27 58,27" fill="#b3122e"/>
+    </svg>
+    <div><b>इन्स्पेक्टर रोबोट</b><span>तपाईंको कुरा सुन्न तयार छु</span></div>
+  </div>
   <div id="log" aria-live="polite"></div>
   <form class="in" id="f">
     <button type="button" id="mic" title="बोल्नुहोस्" aria-label="बोलेर लेख्नुहोस्">🎤</button>
@@ -198,13 +248,21 @@ async function handle(text) {
 }
 
 /* ===== आवाज ===== */
+let talkTimer, spk = 0;
+function talk(on, ms) {
+  $('#robot').classList.toggle('talking', on); clearTimeout(talkTimer);
+  if (on && ms) talkTimer = setTimeout(() => talk(false), ms);
+}
 function speak(t) {
-  if (!voiceOn || !('speechSynthesis' in window)) return;
+  if (!voiceOn || !('speechSynthesis' in window)) { talk(true, Math.min(400 + t.length * 40, 4000)); return; }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(t.replace(/NP-[\w-]+/g, m => m.split('').join(' ')));
   const vs = speechSynthesis.getVoices();
   const v = vs.find(x => x.lang.toLowerCase().startsWith('ne')) || vs.find(x => x.lang.toLowerCase().startsWith('hi'));
   if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'ne-NP';
+  const id = ++spk;
+  u.onstart = () => talk(true, 20000);
+  u.onend = u.onerror = () => { if (id === spk) talk(false); };
   u.rate = .92; speechSynthesis.speak(u);
 }
 $('#vtog').onclick = e => { voiceOn = !voiceOn; if (!voiceOn) speechSynthesis.cancel();
@@ -231,9 +289,13 @@ $('#ff').onsubmit = async e => {
 
 /* ===== सुरु ===== */
 speechSynthesis && (speechSynthesis.onvoiceschanged = () => {});
-say('नमस्कार! म प्रहरी इन्स्पेक्टर सहायक हुँ। म उजुरी दर्ता गर्न, QR स्क्यान गर्न र प्रतिक्रिया लिन मद्दत गर्छु।' + (demo() ? '\n\n(डेमो मोड: Google Sheet जोडिएको छैन)' : ''));
-menu();
-if (location.hash === '#complaint') startComplaint();
+function begin() {
+  $('#splash').remove();
+  say('नमस्कार! म प्रहरी इन्स्पेक्टर सहायक हुँ। म उजुरी दर्ता गर्न, QR स्क्यान गर्न र प्रतिक्रिया लिन मद्दत गर्छु।' + (demo() ? '\n\n(डेमो मोड: Google Sheet जोडिएको छैन)' : ''));
+  menu();
+  if (location.hash === '#complaint') startComplaint();
+}
+$('#go').onclick = begin;
 </script>
 </body>
 </html>
